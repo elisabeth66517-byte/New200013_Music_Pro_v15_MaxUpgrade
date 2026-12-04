@@ -1,4 +1,4 @@
-name: Build New200013 Music Pro v17 MaxUpgrade APK
+name: Build New200013 Music Pro v18 MaxUpgrade APK
 
 on:
   push:
@@ -32,17 +32,15 @@ jobs:
         with:
           gradle-version: '8.5'
 
-      - name: Locate Project Root, Expand Studio DSP Banks & Build ~160MB APK
+      - name: Build ~160MB APK (Zero-Compression DSP Assets)
         run: |
           SETTINGS_FILE=$(find . -maxdepth 5 -name "settings.gradle" | head -n 1)
           if [ -z "$SETTINGS_FILE" ]; then
             echo "ERROR: settings.gradle not found!"
-            ls -la
             exit 1
           fi
           PROJECT_DIR=$(dirname "$SETTINGS_FILE")
           echo "Detected Gradle project root: $PROJECT_DIR"
-          du -sh "$PROJECT_DIR"
           cp "$PROJECT_DIR/app/src/main/assets/dsp_bank/edm_sub_bass_impulse.wav" "$PROJECT_DIR/app/src/main/assets/dsp_bank/edm_studio_master_ext1.wav"
           cp "$PROJECT_DIR/app/src/main/assets/dsp_bank/dolby_atmos_room_lut.bin" "$PROJECT_DIR/app/src/main/assets/dsp_bank/dolby_atmos_master_ext2.bin"
           gradle -p "$PROJECT_DIR" assembleDebug --no-daemon --stacktrace
@@ -50,8 +48,8 @@ jobs:
           find "$PROJECT_DIR" -name "*.apk" -exec cp {} built_apks/ \;
           ls -lh built_apks/
 
-      - name: Upload New200013 Music Pro v17 APK
+      - name: Upload New200013 Music Pro v18 APK
         uses: actions/upload-artifact@v4
         with:
-          name: New200013-Music-Pro-v17-MaxUpgrade-APK
+          name: New200013-Music-Pro-v18-MaxUpgrade-APK
           path: built_apks/*.apk
