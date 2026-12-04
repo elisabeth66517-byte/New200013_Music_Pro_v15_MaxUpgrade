@@ -1,4 +1,4 @@
-name: Build New200013 Music Pro v19 MaxUpgrade APK
+name: Build New200013 Music Pro v20 MaxUpgrade APK
 
 on:
   push:
@@ -48,8 +48,8 @@ jobs:
           find "$PROJECT_DIR" -name "*.apk" -exec cp {} built_apks/ \;
           ls -lh built_apks/
 
-      - name: Upload New200013 Music Pro v19 APK
+      - name: Upload New200013 Music Pro v20 APK
         uses: actions/upload-artifact@v4
         with:
-          name: New200013-Music-Pro-v19-MaxUpgrade-APK
+          name: New200013-Music-Pro-v20-MaxUpgrade-APK
           path: built_apks/*.apk
